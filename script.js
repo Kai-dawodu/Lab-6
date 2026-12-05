@@ -10,7 +10,21 @@ You are encouraged to use the provided naming convention for ease of review.
 /* create variables to hold the values for modelName and duration */
 
 // INSERT YOUR CODE HERE
+let modelName = "XYZ";
+let duration = 1;
 
+function recalculate() {
+  let costLabel = document.getElementById("calculated-cost");
+  let totalCost;
+
+  if (modelName === "XYZ") {
+    totalCost = duration * 100;
+  } else if (modelName === "CPRG") {
+    totalCost = duration * 213;
+  }
+
+  costLabel.innerHTML = totalCost;
+}
 
 
 
@@ -27,6 +41,21 @@ You are encouraged to use the provided naming convention for ease of review.
 
 // INSERT YOUR CODE HERE
 
+let modelButton = document.getElementById("switch-model");
+function changeModel() {
+  let modelLabel = document.getElementById("model-text");
+
+  if (modelName === "XYZ") {
+    modelName = "CPRG";
+    modelLabel.innerHTML = "Model CPRG";
+  } else if (modelName === "CPRG") {
+    modelName = "XYZ";
+    modelLabel.innerHTML = "Model XYZ";
+  }
+
+  recalculate();
+}
+modelButton.addEventListener("click", changeModel);
 
 
 
@@ -45,6 +74,16 @@ You are encouraged to use the provided naming convention for ease of review.
     // modelButton.addEventListener("click", changeModel);
 
 // INSERT YOUR CODE HERE
+let durationButton = document.getElementById("change-duration");
+function changeDuration() {
+  let durationLabel = document.getElementById("duration-text");
+  let newDuration = prompt("Enter a new duration:");
+  duration = parseInt(newDuration);
+  durationLabel.innerHTML = duration;
+  recalculate();
+}
+durationButton.addEventListener("click", changeDuration);
+
 
 
 
