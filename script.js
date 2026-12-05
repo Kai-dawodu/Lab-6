@@ -41,7 +41,7 @@ function recalculate() {
 
 // INSERT YOUR CODE HERE
 
-let modelButton = document.getElementById("switch-model");
+let modelButton = document.getElementById("model-button");
 function changeModel() {
   let modelLabel = document.getElementById("model-text");
 
